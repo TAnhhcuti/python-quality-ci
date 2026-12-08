@@ -12,6 +12,6 @@ def order_total(unit_price: int, quantity: int) -> int:
         raise ValueError("quantity must be positive")
 
     subtotal = unit_price * quantity
-    if subtotal >= FREE_SHIPPING_THRESHOLD:
+    if subtotal > FREE_SHIPPING_THRESHOLD:
         return subtotal
     return subtotal + SHIPPING_FEE
