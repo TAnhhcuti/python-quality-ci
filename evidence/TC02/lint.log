@@ -1,0 +1,14 @@
+lint | exit code: 1
+app/syntax_demo.py:1:12: SyntaxError: Expected a parameter or the end of the parameter list
+  |
+1 | def broken(:
+  |            ^
+  |
+
+app/syntax_demo.py:2:1: SyntaxError: unexpected EOF while parsing
+  |
+1 | def broken(:
+  |             ^
+  |
+
+Found 2 errors.

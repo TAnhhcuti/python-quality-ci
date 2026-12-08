@@ -1,0 +1,7 @@
+syntax | exit code: 1
+*** Error compiling 'app/syntax_demo.py'...
+  File "app/syntax_demo.py", line 1
+    def broken(:
+               ^
+SyntaxError: invalid syntax
+

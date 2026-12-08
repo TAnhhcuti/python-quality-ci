@@ -1,0 +1,26 @@
+tests | exit code: 1
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_order_total[100000-3-300000] _______________________
+
+unit_price = 100000, quantity = 3, expected = 300000
+
+    @pytest.mark.parametrize(
+        ("unit_price", "quantity", "expected"),
+        [
+            (100_000, 2, 220_000),
+            (299_999, 1, 319_999),
+            (100_000, 3, 300_000),
+            (150_001, 2, 300_002),
+        ],
+    )
+    def test_order_total(unit_price, quantity, expected):
+>       assert order_total(unit_price, quantity) == expected
+E       assert 320000 == 300000
+E        +  where 320000 = order_total(100000, 3)
+
+tests/test_order.py:16: AssertionError
+----------- generated xml file: /tmp/tmp40surwv6/reports/pytest.xml ------------
+=========================== short test summary info ============================
+FAILED tests/test_order.py::test_order_total[100000-3-300000] - assert 320000...
+1 failed, 5 passed in 0.03s

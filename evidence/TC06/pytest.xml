@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.030" timestamp="2026-12-08T21:09:30.112221+07:00" hostname="71c63964ad3e"><testcase classname="tests.test_order" name="test_order_total[100000-2-220000]" time="0.001" /><testcase classname="tests.test_order" name="test_order_total[299999-1-319999]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[100000-3-300000]" time="0.001"><failure message="assert 320000 == 300000&#10; +  where 320000 = order_total(100000, 3)">unit_price = 100000, quantity = 3, expected = 300000
+
+    @pytest.mark.parametrize(
+        ("unit_price", "quantity", "expected"),
+        [
+            (100_000, 2, 220_000),
+            (299_999, 1, 319_999),
+            (100_000, 3, 300_000),
+            (150_001, 2, 300_002),
+        ],
+    )
+    def test_order_total(unit_price, quantity, expected):
+&gt;       assert order_total(unit_price, quantity) == expected
+E       assert 320000 == 300000
+E        +  where 320000 = order_total(100000, 3)
+
+tests/test_order.py:16: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[150001-2-300002]" time="0.000" /><testcase classname="tests.test_order" name="test_invalid_order[-1-1]" time="0.000" /><testcase classname="tests.test_order" name="test_invalid_order[100000-0]" time="0.000" /></testsuite></testsuites>

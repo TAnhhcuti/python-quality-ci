@@ -1,0 +1,5 @@
+﻿check,status,exit_code
+syntax,LỖI,1
+lint,LỖI,1
+format,LỖI,2
+tests,ĐẠT,0

@@ -1,0 +1,8 @@
+﻿case,syntax,lint,format,tests,overall
+TC01,0,0,0,0,0
+TC02,1,1,2,0,1
+TC03,0,1,0,0,1
+TC04,0,0,1,0,1
+TC05,0,0,0,1,1
+TC06,0,1,1,1,1
+failed_checks,1,3,3,2,5

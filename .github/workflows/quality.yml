@@ -1,0 +1,37 @@
+name: Kiem tra chat luong Python
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python quality checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cai dat Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cai dat Ruff va pytest
+        run: python -m pip install -r requirements-dev.txt
+      - name: Kiem tra va tong hop ket qua
+        run: python scripts/quality.py
+      - name: Luu tep bao cao
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14

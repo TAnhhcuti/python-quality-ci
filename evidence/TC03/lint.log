@@ -1,0 +1,10 @@
+lint | exit code: 1
+app/lint_demo.py:1:8: F401 [*] `math` imported but unused
+  |
+1 | import math
+  |        ^^^^ F401
+  |
+  = help: Remove unused import: `math`
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
